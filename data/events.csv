@@ -1,0 +1,16 @@
+# Hand-curated events for the event study. One row per event.
+# date: the day the news came out (US Eastern). timing: before_open | during | after_close
+# ticker: the stock it concerns, or * for market-wide events.
+# verified: set to yes once you have checked the date yourself and added a source_url.
+date,ticker,timing,category,label,verified,source_url
+2024-02-21,NVDA,after_close,earnings,Q4 FY2024 earnings,no,
+2024-05-22,NVDA,after_close,earnings,Q1 FY2025 earnings + 10-for-1 split announced,no,
+2024-08-28,NVDA,after_close,earnings,Q2 FY2025 earnings,no,
+2024-11-20,NVDA,after_close,earnings,Q3 FY2025 earnings,no,
+2025-01-27,NVDA,before_open,competition,DeepSeek R1 low-cost AI model sell-off,no,
+2025-02-26,NVDA,after_close,earnings,Q4 FY2025 earnings,no,
+2025-04-02,*,after_close,macro,US 'Liberation Day' tariff announcement,no,
+2025-04-09,*,during,macro,90-day pause on most new US tariffs,no,
+2025-05-28,NVDA,after_close,earnings,Q1 FY2026 earnings,no,
+2025-08-27,NVDA,after_close,earnings,Q2 FY2026 earnings,no,
+2025-11-19,NVDA,after_close,earnings,Q3 FY2026 earnings,no,
