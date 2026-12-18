@@ -3,14 +3,14 @@
 # ticker: the stock it concerns, or * for market-wide events.
 # verified: set to yes once you have checked the date yourself and added a source_url.
 date,ticker,timing,category,label,verified,source_url
-2024-02-21,NVDA,after_close,earnings,Q4 FY2024 earnings,no,
-2024-05-22,NVDA,after_close,earnings,Q1 FY2025 earnings + 10-for-1 split announced,no,
-2024-08-28,NVDA,after_close,earnings,Q2 FY2025 earnings,no,
-2024-11-20,NVDA,after_close,earnings,Q3 FY2025 earnings,no,
-2025-01-27,NVDA,before_open,competition,DeepSeek R1 low-cost AI model sell-off,no,
-2025-02-26,NVDA,after_close,earnings,Q4 FY2025 earnings,no,
-2025-04-02,*,after_close,macro,US 'Liberation Day' tariff announcement,no,
-2025-04-09,*,during,macro,90-day pause on most new US tariffs,no,
-2025-05-28,NVDA,after_close,earnings,Q1 FY2026 earnings,no,
-2025-08-27,NVDA,after_close,earnings,Q2 FY2026 earnings,no,
-2025-11-19,NVDA,after_close,earnings,Q3 FY2026 earnings,no,
+2024-02-21,NVDA,after_close,earnings,Q4 FY2024 earnings,yes,https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2024
+2024-05-22,NVDA,after_close,earnings,Q1 FY2025 earnings + 10-for-1 split announced,yes,https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2025
+2024-08-28,NVDA,after_close,earnings,Q2 FY2025 earnings,yes,https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2025
+2024-11-20,NVDA,after_close,earnings,Q3 FY2025 earnings,yes,https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2025
+2025-01-27,NVDA,before_open,competition,DeepSeek R1 low-cost AI model sell-off,yes,https://www.axios.com/2025/01/27/nvidia-shares-deepseek-china-ai
+2025-02-26,NVDA,after_close,earnings,Q4 FY2025 earnings,yes,https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2025
+2025-04-02,*,after_close,macro,US 'Liberation Day' tariff announcement,yes,https://www.cbsnews.com/news/trump-liberation-day-new-tariffs-us
+2025-04-09,*,during,macro,90-day pause on most new US tariffs,yes,https://www.pbs.org/newshour/economy/u-s-stocks-shoot-to-historic-gains-after-trump-pauses-most-of-his-tariffs
+2025-05-28,NVDA,after_close,earnings,Q1 FY2026 earnings,yes,https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2026
+2025-08-27,NVDA,after_close,earnings,Q2 FY2026 earnings,yes,https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2026
+2025-11-19,NVDA,after_close,earnings,Q3 FY2026 earnings,yes,https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2026

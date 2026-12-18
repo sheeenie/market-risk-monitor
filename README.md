@@ -110,8 +110,8 @@ Event study, market model vs QQQ, window day -1 to +1 (`mrm events`, excerpt):
 | 90-day tariff pause (9 Apr 2025) | +18.7% | -1.7% | -0.43 |
 
 The tariff pause is the textbook case: NVDA jumped 18.7%, but its beta is about 2 and the whole
-market rallied, so almost none of the move was NVDA-specific. Event dates in `data/events.csv` are
-marked `verified: no` until each has a source link.
+market rallied, so almost none of the move was NVDA-specific. Every event date in `data/events.csv` is
+checked against a primary source (NVIDIA press releases, major news outlets), linked in `source_url`.
 
 ## Eval
 
