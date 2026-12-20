@@ -12,6 +12,7 @@
     "var_99_hist": [0.055, "pct", "99% one-day VaR, historical simulation"],
     "var_99_ewma": [0.05, "pct", "99% one-day VaR, EWMA volatility"],
     "var_99_param": [0.052, "pct", "99% one-day VaR, normal distribution"],
+    "es_99_hist": [0.062, "pct", "99% Expected Shortfall: average loss on the days worse than the 99% VaR"],
     "var_95_hist": [0.035, "pct", "95% one-day VaR, historical simulation"],
     "ewma_vol_annual": [0.45, "pct", "current volatility, annualised"],
     "breach_today": ["no", "text", "did the loss exceed the 99% historical VaR"],
