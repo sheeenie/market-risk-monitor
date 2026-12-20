@@ -47,3 +47,22 @@ def test_compute_all_columns():
     r = pd.Series(np.random.default_rng(4).normal(0, 0.01, 300))
     cols = set(var.compute_all(r).columns)
     assert cols == {"hist_95", "param_95", "ewma_95", "hist_99", "param_99", "ewma_99"}
+
+
+def test_expected_shortfall_is_at_least_var():
+    """ES averages the losses beyond the VaR to make sure it is never smaller than the VaR"""
+    rng = np.random.default_rng(3)
+    r = pd.Series(rng.standard_t(df=3, size=600) * 0.01)
+    es = var.historical_es(r).dropna()
+    v = var.historical_var(r).dropna()
+    assert (es >= v - 1e-12).all()
+    assert (es > v).any()
+
+
+def test_expected_shortfall_no_look_ahead():
+    rng = np.random.default_rng(4)
+    r = pd.Series(rng.normal(0, 0.01, 400))
+    shocked = r.copy()
+    shocked.iloc[300] = -0.5
+    assert var.historical_es(r).iloc[300] == pytest.approx(var.historical_es(shocked).iloc[300])
+    assert var.historical_es(shocked).iloc[301] > var.historical_es(r).iloc[301]
