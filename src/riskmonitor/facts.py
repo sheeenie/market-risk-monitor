@@ -1,7 +1,8 @@
-"""The single source of truth for every number in the risk note.
+"""
+contains single source of truth for every number in the risk note
 
-Code computes each fact, gives it a name and a format. The AI never writes a
-number: it writes {placeholders} like {var_99_hist}, and `render` swaps in the
+This computes each fact, gives it a name and a format. The programme never writes a
+number: it writes {placeholders} like {var_99_hist}, and 'render' swaps in the
 value formatted here. So a number in the note is always one this file produced.
 """
 
@@ -11,6 +12,8 @@ import math
 from dataclasses import dataclass
 
 import pandas as pd
+
+from .var import historical_es
 
 
 @dataclass(frozen=True)
@@ -86,6 +89,11 @@ def build_facts(
         "var_99_hist": f(float(vt["hist_99"]), "pct", "99% one-day VaR, historical simulation"),
         "var_99_ewma": f(float(vt["ewma_99"]), "pct", "99% one-day VaR, EWMA volatility"),
         "var_99_param": f(float(vt["param_99"]), "pct", "99% one-day VaR, normal distribution"),
+        "es_99_hist": f(
+            float(historical_es(flags["return"]).loc[day]),
+            "pct",
+            "99% Expected Shortfall: average loss on the days worse than the 99% VaR",
+        ),
         "var_95_hist": f(float(vt["hist_95"]), "pct", "95% one-day VaR, historical simulation"),
         "ewma_vol_annual": f(
             float(row["ewma_vol"]) * math.sqrt(252), "pct", "current volatility, annualised"

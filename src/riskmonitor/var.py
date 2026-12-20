@@ -79,6 +79,28 @@ def ewma_var(returns: pd.Series, alpha: float = 0.99, lam: float = EWMA_LAMBDA) 
     return (norm.ppf(alpha) * ewma_volatility(returns, lam)).rename(f"ewma_{int(alpha * 100)}")
 
 
+def historical_es(
+    returns: pd.Series, alpha: float = 0.99, window: int = DEFAULT_WINDOW
+) -> pd.Series:
+    """Expected Shortfall (ES): the average loss on the days that were worse than the VaR.
+
+    while VaR says "1 day in 100 is worse than X", ES answers "how bad, on average,
+    are those days?". Basel's newer rules (FRTB) use ES at 97.5% instead of VaR.
+    Same window and one-day shift as `historical_var`, so no look-ahead
+    """
+
+    def tail_mean(x: np.ndarray) -> float:
+        cutoff = np.quantile(x, 1 - alpha)
+        return float(
+            -x[x <= cutoff].mean()
+        )  # returns average of the days at or below cutoff (1st-percentile return, aka. VaR line)
+
+    es = returns.rolling(window).apply(
+        tail_mean, raw=True
+    )  # rolling(window) looks at last 250 days
+    return es.shift(1).rename(f"es_{int(alpha * 100)}")
+
+
 METHODS = {
     "hist": historical_var,
     "param": parametric_var,
