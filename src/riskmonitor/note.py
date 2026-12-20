@@ -1,4 +1,5 @@
-"""The plain-English risk note: written by an AI, every number filled in by code.
+"""
+Risk note in plain English + numbers generated in each programme run
 
 How it works
 ------------
@@ -16,7 +17,7 @@ How it works
    instead. The report always says which one you are reading.
 5. `render` swaps each {placeholder} for the value from facts.py.
 
-The note is saved as a DRAFT. A person approves it with `mrm approve`.
+The note is saved as a DRAFT. A person can then approve it with `mrm approve`.
 """
 
 from __future__ import annotations
@@ -132,8 +133,9 @@ def template_note(facts: Facts, reason: str = "no LLM") -> Note:
         "moved {market_return}; after adjusting for the market (beta {beta}), the stock-specific "
         "part of the move was {abnormal_return}. Flags today: {flags_today}.",
         "The daily VaR at the stricter confidence level is {var_99_hist} by historical simulation, "
-        "{var_99_ewma} by EWMA and {var_99_param} assuming a normal distribution. Annualised "
-        "volatility is {ewma_vol_annual}.",
+        "{var_99_ewma} by EWMA and {var_99_param} assuming a normal distribution. On the days "
+        "worse than the historical VaR, the average loss (Expected Shortfall) was {es_99_hist}. "
+        "Annualised volatility is {ewma_vol_annual}.",
         "Over the last year the historical VaR was breached {exceptions_250} times against "
         "{expected_250} expected, which puts it in the Basel {basel_zone} zone. Over the full "
         "backtest of {backtest_days} days it was breached {backtest_exceptions} times against "
