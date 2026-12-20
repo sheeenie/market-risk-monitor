@@ -1,4 +1,4 @@
-# Eval results (2026-12-16 15:42 UTC)
+# Eval results (2026-12-20 19:36 UTC)
 
 Summary: {"cases": 6, "first_try_ok": 0, "fallbacks": 6, "all_checks_passed": 6}
 
