@@ -5,7 +5,8 @@ that separate company news from market-wide moves, an **event study** that measu
 piece of news moved the price, and a plain-English **risk note written by Claude in which every
 number is filled in by code**.
 
-Starts with NVIDIA (`NVDA`) against the Nasdaq-100 (`QQQ`); any Yahoo Finance ticker works.
+Covers NVIDIA (`NVDA`) and AMD (`AMD`) against the Nasdaq-100 (`QQQ`), building towards a risk
+comparison of big-tech stocks; any Yahoo Finance ticker works.
 
 > Status: MVP. Core pipeline, tests, CI and Docker work. See [Roadmap](#roadmap).
 > New here? Read [docs/GUIDE.md](docs/GUIDE.md): a step-by-step walk-through of the code and the finance.
@@ -112,6 +113,41 @@ Event study, market model vs QQQ, window day -1 to +1 (`mrm events`, excerpt):
 The tariff pause is the textbook case: NVDA jumped 18.7%, but its beta is about 2 and the whole
 market rallied, so almost none of the move was NVDA-specific. Every event date in `data/events.csv` is
 checked against a primary source (NVIDIA press releases, major news outlets), linked in `source_url`.
+
+## NVDA vs AMD (as of 2026-12-18)
+
+Same pipeline, `--ticker AMD`. AMD's earnings dates and the OpenAI deal are in `data/events.csv`,
+each linked to AMD's own press release.
+
+| | NVDA | AMD |
+|---|---|---|
+| 99% VaR, historical | 7.02% | 12.09% |
+| 99% VaR, EWMA | 15.55% | 15.53% |
+| 99% Expected Shortfall, historical | 10.36% | 15.94% |
+| Annualised volatility (EWMA) | 106% | 106% |
+| Beta to QQQ (60 days) | 2.10 | 2.49 |
+| hist_99 backtest: breaches / expected | 18 / 9.9, rejected | 14 / 9.9, not rejected |
+| ewma_99 backtest: breaches / expected | 14 / 12.1, not rejected | 23 / 12.1, rejected |
+| Drawdown from 1-year high | -40.9% | -21.0% |
+
+What it says: on a typical bad day AMD is riskier than NVDA (higher historical VaR and Expected
+Shortfall, higher beta), while right now both are equally volatile. The backtests fail in opposite
+places: for NVDA the slow historical model missed its late-2026 volatility jump; for AMD the
+fast EWMA model breaches too often, because AMD's large moves come as sudden one-day jumps on news
+(the OpenAI deal, +23.7%; Q4 2025 earnings, -17.3%) that no volatility model sees coming. The
+lesson: no single VaR model is safe for every stock, which is why the report shows all three.
+
+AMD event study highlights (`mrm events --ticker AMD`):
+
+| event | AMD day-0 return | abnormal return (CAR) | t-stat |
+|---|---|---|---|
+| OpenAI 6-gigawatt GPU deal (6 Oct 2025) | +23.7% | +25.2% | 6.73 |
+| Q4 2025 earnings (reaction 4 Feb 2026) | -17.3% | -15.1% | -3.12 |
+| Q1 2026 earnings (reaction 6 May 2026) | +18.6% | +12.4% | 2.36 |
+| 90-day tariff pause (9 Apr 2025) | +23.8% | +0.2% | 0.05 |
+
+The tariff pause again moved AMD a lot but explained nothing about AMD itself. Example report:
+[`reports/example/AMD_2026-12-18.md`](reports/example/AMD_2026-12-18.md).
 
 ## Eval
 
