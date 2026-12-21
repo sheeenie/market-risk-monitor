@@ -1,9 +1,10 @@
 """
 contains single source of truth for every number in the risk note
 
-This computes each fact, gives it a name and a format. The programme never writes a
+This computes each fact, gives it a name and a format. The AI never writes a
 number: it writes {placeholders} like {var_99_hist}, and 'render' swaps in the
 value formatted here. So a number in the note is always one this file produced.
+
 """
 
 from __future__ import annotations
