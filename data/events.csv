@@ -21,3 +21,16 @@ date,ticker,timing,category,label,verified,source_url
 2026-11-17,NVDA,after_close,earnings,Q3 FY2027 earnings,yes,https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027
 2026-11-20,NVDA,during,regulatory,Report of SEC probe into NVIDIA accounting,yes,https://www.cnbc.com/2026/11/20/nvidias-7-week-losing-streak-is-longest-since-2008-financial-crisis.html
 2026-11-23,NVDA,before_open,leadership,Board reinstates Jensen Huang as CEO,yes,https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director
+2024-01-30,AMD,after_close,earnings,Q4 2023 earnings,yes,https://ir.amd.com/news-events/press-releases/detail/1180/amd-reports-fourth-quarter-and-full-year-2023-financial-results
+2024-04-30,AMD,after_close,earnings,Q1 2024 earnings,yes,https://ir.amd.com/news-events/press-releases/detail/1192/amd-reports-first-quarter-2024-financial-results
+2024-07-30,AMD,after_close,earnings,Q2 2024 earnings,yes,https://ir.amd.com/news-events/press-releases/detail/1209/amd-reports-second-quarter-2024-financial-results
+2024-10-29,AMD,after_close,earnings,Q3 2024 earnings,yes,https://ir.amd.com/news-events/press-releases/detail/1224/amd-reports-third-quarter-2024-financial-results
+2025-02-04,AMD,after_close,earnings,Q4 2024 earnings,yes,https://ir.amd.com/news-events/press-releases/detail/1236/amd-reports-fourth-quarter-and-full-year-2024-financial-results
+2025-05-06,AMD,after_close,earnings,Q1 2025 earnings,yes,https://ir.amd.com/news-events/press-releases/detail/1247/amd-reports-first-quarter-2025-financial-results
+2025-08-05,AMD,after_close,earnings,Q2 2025 earnings,yes,https://ir.amd.com/news-events/press-releases/detail/1257/amd-reports-second-quarter-2025-financial-results
+2025-10-06,AMD,before_open,deal,OpenAI 6-gigawatt GPU partnership announced,yes,https://ir.amd.com/news-events/press-releases/detail/1260/amd-and-openai-announce-strategic-partnership-to-deploy-6-gigawatts-of-amd-gpus
+2025-11-04,AMD,after_close,earnings,Q3 2025 earnings,yes,https://ir.amd.com/news-events/press-releases/detail/1265/amd-reports-third-quarter-2025-financial-results
+2026-02-03,AMD,after_close,earnings,Q4 2025 earnings,yes,https://ir.amd.com/news-events/press-releases/detail/1276/amd-reports-fourth-quarter-and-full-year-2025-financial-results
+2026-05-05,AMD,after_close,earnings,Q1 2026 earnings,yes,https://ir.amd.com/news-events/press-releases/detail/1284/amd-reports-first-quarter-2026-financial-results
+2026-08-04,AMD,after_close,earnings,Q2 2026 earnings,yes,https://ir.amd.com/news-events/press-releases/detail/1295/amd-reports-second-quarter-2026-financial-results
+2026-11-03,AMD,after_close,earnings,Q3 2026 earnings,yes,https://ir.amd.com/news-events/press-releases/detail/1303/amd-reports-third-quarter-2026-financial-results
