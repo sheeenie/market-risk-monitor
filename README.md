@@ -112,7 +112,7 @@ Event study, market model vs QQQ, window day -1 to +1 (`mrm events`, excerpt):
 
 The tariff pause is the textbook case: NVDA jumped 18.7%, but its beta is about 2 and the whole
 market rallied, so almost none of the move was NVDA-specific. Every event date in `data/events.csv` is
-checked against a primary source (NVIDIA press releases, major news outlets), linked in `source_url`.
+checked against a company press release or a news report, linked in `source_url`.
 
 ## NVDA vs AMD (as of 2026-12-18)
 
@@ -133,9 +133,11 @@ each linked to AMD's own press release.
 What it says: on a typical bad day AMD is riskier than NVDA (higher historical VaR and Expected
 Shortfall, higher beta), while right now both are equally volatile. The backtests fail in opposite
 places: for NVDA the slow historical model missed its late-2026 volatility jump; for AMD the
-fast EWMA model breaches too often, because AMD's large moves come as sudden one-day jumps on news
-(the OpenAI deal, +23.7%; Q4 2025 earnings, -17.3%) that no volatility model sees coming. The
-lesson: no single VaR model is safe for every stock, which is why the report shows all three.
+fast EWMA model breaches almost twice as often as it should. Most breaches of either stock's EWMA
+VaR fall on days the whole market sold off (QQQ down 1.5% or more: 17 of AMD's 23, 13 of NVDA's 14).
+AMD also has 6 breaches on calmer market days, against 1 for NVDA, and 3 of those 6 are earnings
+reactions: a volatility model only learns about a jump after it has happened. The lesson: no single
+VaR model is safe for every stock, which is why the report shows all three.
 
 AMD event study highlights (`mrm events --ticker AMD`):
 
