@@ -34,3 +34,9 @@ date,ticker,timing,category,label,verified,source_url
 2026-05-05,AMD,after_close,earnings,Q1 2026 earnings,yes,https://ir.amd.com/news-events/press-releases/detail/1284/amd-reports-first-quarter-2026-financial-results
 2026-08-04,AMD,after_close,earnings,Q2 2026 earnings,yes,https://ir.amd.com/news-events/press-releases/detail/1295/amd-reports-second-quarter-2026-financial-results
 2026-11-03,AMD,after_close,earnings,Q3 2026 earnings,yes,https://ir.amd.com/news-events/press-releases/detail/1303/amd-reports-third-quarter-2026-financial-results
+2025-06-16,AMD,during,analyst,Piper Sandler raises AMD price target on GPU outlook,yes,https://www.fool.com/investing/2025/06/16/why-advanced-micro-devices-rallied-today
+2025-07-15,AMD,during,regulatory,US to review MI308 export licences for China,yes,https://www.theregister.com/2025/07/16/amd_china_chips/
+2026-04-24,AMD,during,competition,Intel results lift CPU demand outlook + AMD upgrade,yes,https://www.cnbc.com/2026/04/24/amd-shares-soar-on-no-company-news-heres-what-has-investors-so-excited.html
+2026-11-05,*,during,macro,AI chip sell-off after US midterm elections,yes,https://www.cnbc.com/2026/11/04/stock-market-today-live-updates.html
+2026-11-12,AMD,before_open,competition,Rival NVIDIA's CEO resigns,yes,https://finance.yahoo.com/markets/stocks/articles/amd-soars-6-broadcom-6-170516569.html
+2026-11-23,AMD,before_open,competition,Rival NVIDIA reinstates its CEO,yes,https://www.fool.com/coverage/stock-market-today/2026/11/23/stock-market-today-nov-23-advanced-micro-devices-climbs-on-ai-chip-rebound-after-nvidia-reinstates-jensen-huang-as-ceo/
