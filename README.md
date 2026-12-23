@@ -36,6 +36,7 @@ flowchart LR
 | Backtest | "Was that number right as often as it claimed?" |
 | Anomaly flags | "Which days were unusual, and was it the stock or the whole market?" |
 | Event study | "How much did *this* news move the stock beyond what the market did?" |
+| Compare | "Which of these stocks is riskier, and on which measure?" |
 | Risk note | "Explain it to a non-specialist, without the AI inventing a single number." |
 | Watch mode | "What is happening right now, intraday, and what is the news saying?" |
 
@@ -51,6 +52,7 @@ mrm run --no-llm          # full daily report with the template note (no API nee
 mrm backtest              # how each VaR model has held up
 mrm flags --last 20       # recent unusual days and why
 mrm events                # event study for every row in data/events.csv
+mrm compare NVDA AMD      # which stock is riskier, measure by measure
 mrm news                  # fetch and store the latest headlines
 mrm watch                 # intraday: price vs today's VaR + new headlines, every 5 min
 mrm approve NVDA_2026-12-15.md --by "Your Name"
@@ -116,7 +118,8 @@ checked against a company press release or a news report, linked in `source_url`
 
 ## NVDA vs AMD (as of 2026-12-18)
 
-Same pipeline, `--ticker AMD`. AMD's earnings dates and the OpenAI deal are in `data/events.csv`,
+`mrm compare NVDA AMD` prints most of this table for any list of tickers, with every stock cut to
+the same day. It gives no single risk score, because the measures can disagree. AMD's earnings dates and the OpenAI deal are in `data/events.csv`,
 each linked to AMD's own press release.
 
 | | NVDA | AMD |
@@ -175,15 +178,17 @@ access. Latest results: [evals/results.md](evals/results.md).
 
 ## Limitations
 
-VaR says nothing about the size of losses beyond it (Expected Shortfall does). One stock, not a
-portfolio. Yahoo intraday data is delayed. The event list is small and hand-made. This is a
+VaR says nothing about the size of losses beyond it (Expected Shortfall does). Stocks are
+compared side by side, not combined into a portfolio. Yahoo intraday data is delayed. The event list is small and hand-made. This is a
 learning project, not investment advice.
 
 ## Roadmap
 
-- [ ] Expected Shortfall (average loss beyond VaR) and its backtest
+- [x] Expected Shortfall (average loss beyond VaR)
+- [ ] Backtest for Expected Shortfall
+- [x] Compare stocks side by side (`mrm compare`)
 - [ ] Portfolio of big tech (NVDA, MSFT, AAPL, GOOGL, AMZN, META) with correlations
-- [ ] Verify every event in `data/events.csv` and add a source URL
+- [x] Verify every event in `data/events.csv` and add a source URL
 - [ ] Run the Claude eval and publish the results
 - [ ] Scheduled daily run (GitHub Actions cron) that commits the report
 - [ ] Small dashboard
