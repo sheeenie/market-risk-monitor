@@ -10,6 +10,10 @@ import pandas as pd
 
 def _common(p: argparse.ArgumentParser) -> None:
     p.add_argument("--ticker", default="NVDA")
+    _history(p)
+
+
+def _history(p: argparse.ArgumentParser) -> None:
     p.add_argument("--benchmark", default="QQQ", help="market index ETF to compare against")
     p.add_argument("--start", default="2022-01-01", help="first date of price history")
     p.add_argument("--offline", action="store_true", help="use cached prices, no download")
@@ -88,6 +92,19 @@ def cmd_events(a: argparse.Namespace) -> None:
         print(an.event_results[cols].to_string(index=False))
 
 
+def cmd_compare(a: argparse.Namespace) -> None:
+    from .compare import MEASURES, SORT_KEYS, compare, comparison_table
+
+    try:
+        facts = compare(a.tickers, a.benchmark, a.start, a.offline, a.by)
+    except (ValueError, FileNotFoundError) as e:
+        raise SystemExit(f"mrm compare: {e}") from None
+    day = next(iter(facts.values()))["asof_date"].render()
+    print(f"Risk comparison for {day}, benchmark {a.benchmark.upper()}")
+    print(f"Riskiest first, by: {MEASURES[SORT_KEYS[a.by]]}\n")
+    print(comparison_table(facts).to_string())
+
+
 def cmd_news(a: argparse.Namespace) -> None:
     from . import news
 
@@ -141,6 +158,17 @@ def main(argv: list[str] | None = None) -> None:
     p = sub.add_parser("events", help="event study for every row in data/events.csv")
     _common(p)
     p.set_defaults(func=cmd_events)
+
+    p = sub.add_parser("compare", help="compare the risk of two or more stocks side by side")
+    p.add_argument("tickers", nargs="+", help="for example: NVDA AMD")
+    _history(p)
+    p.add_argument(
+        "--by",
+        choices=["es", "var", "ewma", "vol", "beta", "drawdown"],
+        default="es",
+        help="measure to sort by, riskiest first (default: Expected Shortfall)",
+    )
+    p.set_defaults(func=cmd_compare)
 
     p = sub.add_parser("news", help="fetch and store the latest headlines")
     p.add_argument("--ticker", default="NVDA")
