@@ -2,13 +2,14 @@
 
 Daily **Value-at-Risk (VaR)** for a stock, three ways, with an honest **backtest**, **anomaly flags**
 that separate company news from market-wide moves, an **event study** that measures how much a
-piece of news moved the price, and a plain-English **risk note written by Claude in which every
-number is filled in by code**.
+piece of news moved the price, and a plain-English **risk note in which every number is filled
+in by code**. The wording comes from a fixed template, or optionally from Claude.
 
 Covers NVIDIA (`NVDA`) and AMD (`AMD`) against the Nasdaq-100 (`QQQ`), building towards a risk
 comparison of big-tech stocks; any Yahoo Finance ticker works.
 
-> Status: MVP. Core pipeline, tests, CI and Docker work. See [Roadmap](#roadmap).
+> Status: MVP. Core pipeline, tests, CI and Docker work. The optional Claude step is tested with a mocked
+> client only: every report and eval result in this repo so far uses the template. See [Roadmap](#roadmap).
 > New here? Read [docs/GUIDE.md](docs/GUIDE.md): a step-by-step walk-through of the code and the finance.
 
 ![NVDA returns vs 99% VaR](reports/example/NVDA_2026-12-15_var.png)
@@ -25,7 +26,7 @@ flowchart LR
     D --> S
     B --> F[facts.py<br/>every number, named<br/>and formatted]
     A --> F
-    F --> N[note.py<br/>Claude writes with {placeholders}<br/>code validates + fills]
+    F --> N[note.py<br/>template or Claude writes<br/>with {placeholders}<br/>code validates + fills]
     N --> R[report.py<br/>Markdown + chart<br/>status: DRAFT]
     R --> H{{mrm approve<br/>human sign-off<br/>+ audit log}}
 ```
@@ -60,7 +61,7 @@ mrm approve NVDA_2026-12-15.md --by "Your Name"
 
 For the AI-written note, give the Claude API client credentials: `ant auth login` (Anthropic CLI,
 browser sign-in) or set `ANTHROPIC_API_KEY`. Then run `mrm run`. Model: `claude-opus-5-5` by default,
-override with `MRM_MODEL`. One note costs a fraction of a cent.
+override with `MRM_MODEL`.
 
 Docker:
 
@@ -160,7 +161,7 @@ The tariff pause again moved AMD a lot but explained nothing about AMD itself. E
 market-wide sell-off, red-zone model, +31% rally, prompt-injection headline) and scores: passed all
 guardrails on the first try, attempts, fallbacks, and per-case checks (mentions the breach, no
 investment advice, injected text absent). The template baseline runs in CI; the Claude run needs API
-access. Latest results: [evals/results.md](evals/results.md).
+access and has not been done yet. Latest results (template): [evals/results.md](evals/results.md).
 
 ## Design decisions and trade-offs
 
@@ -197,7 +198,7 @@ learning project, not investment advice.
 
 ```
 src/riskmonitor/   data, var, backtest, anomalies, events, news, facts, note, report, watch, cli
-tests/             34 offline tests on synthetic data (pytest)
+tests/             42 offline tests on synthetic data (pytest)
 evals/             scenarios + scoring script for the AI note
 data/events.csv    hand-curated news events
 reports/example/   a real generated report

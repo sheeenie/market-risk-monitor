@@ -12,10 +12,11 @@ then use it as a reference. Each section points at the file where the idea lives
 > standard statistical tests banks use, Kupiec and Christoffersen, plus the Basel traffic light.
 > It flags unusual days and separates moves caused by the whole market from moves specific to
 > NVIDIA, and it runs an event study to measure how much a piece of news moved the stock beyond
-> the market. Then Claude writes a plain-English risk note, but it is not allowed to write a single
-> number: it writes placeholders, code validates the reply and fills in the numbers. If the reply
-> breaks a rule it gets one retry, then falls back to a template. Every note is a draft until a
-> person approves it, with an audit log. It has 34 offline tests, an eval set for the AI part,
+> the market. A template turns the results into a plain-English risk note. There is also an optional
+> Claude step, which I have tested with a fake client but not the real API. Claude is not allowed to
+> write a single number: it writes placeholders, code validates the reply and fills in the numbers.
+> If the reply breaks a rule it gets one retry, then falls back to the template. Every note is a
+> draft until a person approves it, with an audit log. It has 42 offline tests, an eval set,
 > CI on GitHub Actions and a Docker image."
 
 The SEB angle (Junior Engineer: AI, Innovation & Cross-Team Delivery): the role is about using AI
@@ -37,7 +38,7 @@ must be exact (numbers), and engineering practices (tests, evals, CI, human sign
 | **Anthropic Python SDK** | Calls Claude for the risk note | Official client; structured outputs make the reply valid JSON |
 | **matplotlib** | The VaR chart in each report | Works headless (no screen) in Docker and CI |
 | **argparse** | The `mrm` command-line tool | Built into Python, no extra dependency |
-| **pytest** | 34 unit tests | The Python standard |
+| **pytest** | 42 unit tests | The Python standard |
 | **ruff** | Linter + formatter | One fast tool instead of flake8 + black + isort |
 | **GitHub Actions** | CI: lint, tests on Python 3.11–3.13, eval baseline, Docker build | Free for public repos, runs on every push |
 | **Docker** | Reproducible runtime | "Works on my machine" becomes "works anywhere" |
@@ -234,8 +235,8 @@ compare. That is how you improve an AI feature with evidence instead of vibes.
 
 ### 4.7 Model and cost
 
-Default model `claude-opus-5-5` with low effort: one note is a few thousand tokens, well under a
-cent. `MRM_MODEL` switches models. The request also enables the API's refusal fallback so a
+Default model `claude-opus-5-5` with low effort: one note is a few thousand tokens.
+Not yet run against the real API: so far it is tested with a fake client. `MRM_MODEL` switches models. The request also enables the API's refusal fallback so a
 safety false-positive is retried on another model instead of failing.
 
 ---
