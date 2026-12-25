@@ -5,8 +5,8 @@ that separate company news from market-wide moves, an **event study** that measu
 piece of news moved the price, and a plain-English **risk note in which every number is filled
 in by code**. The wording comes from a fixed template, or optionally from Claude.
 
-Covers NVIDIA (`NVDA`) and AMD (`AMD`) against the Nasdaq-100 (`QQQ`), building towards a risk
-comparison of big-tech stocks; any Yahoo Finance ticker works.
+Compares seven big-tech stocks against the Nasdaq-100 (`QQQ`), with event studies for NVIDIA (`NVDA`)
+and AMD (`AMD`); any Yahoo Finance ticker works.
 
 > Status: MVP. Core pipeline, tests, CI and Docker work. The optional Claude step is tested with a mocked
 > client only: every report and eval result in this repo so far uses the template. See [Roadmap](#roadmap).
@@ -117,6 +117,32 @@ The tariff pause is the textbook case: NVDA jumped 18.7%, but its beta is about 
 market rallied, so almost none of the move was NVDA-specific. Every event date in `data/events.csv` is
 checked against a company press release or a news report, linked in `source_url`.
 
+## Big tech compared (as of 2026-12-24)
+
+`mrm compare NVDA AMD MSFT AAPL GOOGL AMZN META`, riskiest first by Expected Shortfall:
+
+| stock | 99% ES | 99% VaR, historical | 99% VaR, EWMA | volatility | beta | from 1-year high |
+|---|---|---|---|---|---|---|
+| AMD | 15.94% | 12.09% | 14.20% | 97% | 2.48 | -25.9% |
+| NVDA | 10.36% | 7.02% | 14.25% | 97% | 2.13 | -40.6% |
+| GOOGL | 8.25% | 4.72% | 6.00% | 41% | 0.78 | -27.1% |
+| META | 8.15% | 7.48% | 6.35% | 43% | 0.77 | -5.2% |
+| MSFT | 6.37% | 4.08% | 5.23% | 36% | 0.52 | -15.9% |
+| AAPL | 6.16% | 4.33% | 3.23% | 22% | 0.25 | -3.6% |
+| AMZN | 4.96% | 4.57% | 4.83% | 33% | 0.70 | -3.5% |
+
+What it says:
+
+- **The chip makers are in a class of their own.** AMD and NVDA have more than twice the volatility
+  and beta of the other five.
+- **VaR alone can hide a bad tail.** GOOGL's historical VaR is well below META's, yet its Expected
+  Shortfall is about the same, because of one -12.6% day (29 Oct 2026, after its earnings). With a 250-day window, 99% ES
+  is the average of only three days, so a single crash moves it a lot.
+- **Fast is not the same as better.** From `mrm backtest --ticker ...`, the EWMA 99% VaR is rejected
+  for five of the seven stocks (AMD, GOOGL, META, AAPL, AMZN: 20 to 24 breaches against 12.2 expected).
+  The historical one is rejected only for NVDA (18 against 10). With seven stocks tested at the 5%
+  level, one rejection could be chance; five are hard to explain that way.
+
 ## NVDA vs AMD (as of 2026-12-18)
 
 `mrm compare NVDA AMD` prints most of this table for any list of tickers, with every stock cut to
@@ -188,7 +214,8 @@ learning project, not investment advice.
 - [x] Expected Shortfall (average loss beyond VaR)
 - [ ] Backtest for Expected Shortfall
 - [x] Compare stocks side by side (`mrm compare`)
-- [ ] Portfolio of big tech (NVDA, MSFT, AAPL, GOOGL, AMZN, META) with correlations
+- [x] Compare seven big-tech stocks
+- [ ] Combine them into one portfolio, with correlations
 - [x] Verify every event in `data/events.csv` and add a source URL
 - [ ] Run the Claude eval and publish the results
 - [ ] Scheduled daily run (GitHub Actions cron) that commits the report
