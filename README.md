@@ -5,8 +5,8 @@ that separate company news from market-wide moves, an **event study** that measu
 piece of news moved the price, and a plain-English **risk note in which every number is filled
 in by code**. The wording comes from a fixed template, or optionally from Claude.
 
-Compares seven big-tech stocks against the Nasdaq-100 (`QQQ`), with event studies for NVIDIA (`NVDA`)
-and AMD (`AMD`); any Yahoo Finance ticker works.
+Compares seven big-tech stocks against the Nasdaq-100 (`QQQ`), with event studies for NVIDIA (`NVDA`),
+AMD (`AMD`) and Alphabet (`GOOGL`); any Yahoo Finance ticker works.
 
 > Status: MVP. Core pipeline, tests, CI and Docker work. The optional Claude step is tested with a mocked
 > client only: every report and eval result in this repo so far uses the template. See [Roadmap](#roadmap).

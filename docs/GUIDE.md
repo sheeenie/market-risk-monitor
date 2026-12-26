@@ -7,11 +7,11 @@ then use it as a reference. Each section points at the file where the idea lives
 
 ## 0. The 60-second pitch
 
-> "I built a market-risk monitor for NVIDIA. Every day it computes the one-day Value-at-Risk three
-> ways, then backtests it: it counts how often real losses were bigger than the VaR and runs the
+> "I built a market-risk monitor for big-tech stocks. For each stock it computes the one-day
+> Value-at-Risk three ways, then backtests it: it counts how often real losses were bigger than the VaR and runs the
 > standard statistical tests banks use, Kupiec and Christoffersen, plus the Basel traffic light.
 > It flags unusual days and separates moves caused by the whole market from moves specific to
-> NVIDIA, and it runs an event study to measure how much a piece of news moved the stock beyond
+> the company, and it runs an event study to measure how much a piece of news moved the stock beyond
 > the market. A template turns the results into a plain-English risk note. There is also an optional
 > Claude step, which I have tested with a fake client but not the real API. Claude is not allowed to
 > write a single number: it writes placeholders, code validates the reply and fills in the numbers.
@@ -128,8 +128,14 @@ bigger than that morning's VaR.
 **Our NVDA result**: historical VaR had 18 breaches against ~10 expected (Kupiec p ≈ 0.02,
 rejected) and is in the yellow zone. EWMA passes. Why: NVDA's volatility jumped in late 2026 and
 a one-year equal-weight window was too slow. EWMA passes the tests over the full period (still
-yellow over the last 250 days, because late 2026 was extreme for every model). That is a real, explainable finding. Use it in the
-interview.
+yellow over the last 250 days, because late 2026 was extreme for every model).
+
+**But this does not hold for most stocks.** Across the seven stocks in the README, EWMA is rejected for five (AMD,
+GOOGL, META, AAPL, AMZN) and historical VaR only for NVDA. Those five stocks had
+111 EWMA breaches in total: 76 came when the VaR was below its one-year median (about half of all
+days are), and 77 on days QQQ fell 1.5% or more. So EWMA tends to be caught out when a market
+sell-off follows a calm spell. The finding to use in an interview: the model that looked best on one stock failed on most of the others, so test on several
+stocks before choosing one.
 
 ### 3.4 Beta and the market model
 
@@ -274,17 +280,17 @@ safety false-positive is retried on another model instead of failing.
 
 Ordered from easiest. Each one is a commit you can explain.
 
-1. **Verify the events.** For each row in `data/events.csv`, find a source (NVIDIA investor
+1. **(Done)** **Verify the events.** For each row in `data/events.csv`, find a source (NVIDIA investor
    relations for earnings dates, a news article for the others), fill `source_url`, set
    `verified` to `yes`. Fix any wrong date.
-2. **Investigate the unexplained 2026 days.** `mrm flags --last 30` lists flagged days with no
+2. **(Mostly done for NVDA, AMD and GOOGL)** **Investigate the unexplained 2026 days.** `mrm flags --last 30` lists flagged days with no
    event, e.g. 20 Nov 2026 (−14%) and 23 Nov 2026 (+31%, mostly stock-specific). Find out what
    happened, add the events with sources, re-run `mrm events`. Was it significant?
 3. **Run `mrm watch` during a US trading session** (15:30–22:00 Swedish time) and write down a
    headline and what the price did in the next 30 minutes.
-4. **Add Expected Shortfall** to `var.py` (average of returns worse than the VaR), a fact for it,
+4. **(Done)** **Add Expected Shortfall** to `var.py` (average of returns worse than the VaR), a fact for it,
    and a test.
-5. **Add more big tech**: run with `--ticker MSFT`, `--ticker AAPL`. Compare betas and backtests.
+5. **(Done, see `mrm compare`)** **Add more big tech**: run with `--ticker MSFT`, `--ticker AAPL`. Compare betas and backtests.
    Which stock's VaR fails most? Why?
 6. **Run the Claude eval**, read the failures, change one thing in the prompt, re-run, compare.
 7. **Schedule it**: a GitHub Actions workflow with `on: schedule` (cron) that runs every weekday
@@ -300,7 +306,8 @@ lets the data say which one to trust right now.
 
 **"Your historical VaR failed the backtest. Is that bad?"** It is the backtest doing its job. It
 showed a one-year equal-weight window reacts too slowly when volatility jumps, which is a known
-weakness. The fix is a volatility-weighted model like EWMA, or filtered historical simulation.
+weakness. A volatility-weighted model like EWMA passed for NVDA, but failed for five of the other six
+stocks, so it is not a general fix. Filtered historical simulation would be the next thing to test.
 
 **"How do you know a move was caused by the news?"** I do not *know*. The event study estimates
 how much of the move the market cannot explain, and the t-stat says whether that is bigger than
