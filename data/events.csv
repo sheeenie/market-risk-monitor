@@ -40,3 +40,21 @@ date,ticker,timing,category,label,verified,source_url
 2026-11-05,*,during,macro,AI chip sell-off after US midterm elections,yes,https://www.cnbc.com/2026/11/04/stock-market-today-live-updates.html
 2026-11-12,AMD,before_open,competition,Rival NVIDIA's CEO resigns,yes,https://finance.yahoo.com/markets/stocks/articles/amd-soars-6-broadcom-6-170516569.html
 2026-11-23,AMD,before_open,competition,Rival NVIDIA reinstates its CEO,yes,https://www.fool.com/coverage/stock-market-today/2026/11/23/stock-market-today-nov-23-advanced-micro-devices-climbs-on-ai-chip-rebound-after-nvidia-reinstates-jensen-huang-as-ceo/
+2024-01-30,GOOGL,after_close,earnings,Q4 2023 earnings,yes,https://www.sec.gov/Archives/edgar/data/1652044/000165204424000014/goog-20240130.htm
+2024-04-25,GOOGL,after_close,earnings,Q1 2024 earnings,yes,https://www.sec.gov/Archives/edgar/data/1652044/000165204424000047/goog-20240425.htm
+2024-07-23,GOOGL,after_close,earnings,Q2 2024 earnings,yes,https://www.sec.gov/Archives/edgar/data/1652044/000165204424000076/goog-20240723.htm
+2024-10-29,GOOGL,after_close,earnings,Q3 2024 earnings,yes,https://www.sec.gov/Archives/edgar/data/1652044/000165204424000115/goog-20241029.htm
+2025-02-04,GOOGL,after_close,earnings,Q4 2024 earnings,yes,https://www.sec.gov/Archives/edgar/data/1652044/000165204425000010/goog-20250204.htm
+2025-04-24,GOOGL,after_close,earnings,Q1 2025 earnings,yes,https://www.sec.gov/Archives/edgar/data/1652044/000165204425000040/goog-20250423.htm
+2025-07-23,GOOGL,after_close,earnings,Q2 2025 earnings,yes,https://www.sec.gov/Archives/edgar/data/1652044/000165204425000056/goog-20250723.htm
+2025-10-29,GOOGL,after_close,earnings,Q3 2025 earnings,yes,https://www.sec.gov/Archives/edgar/data/1652044/000165204425000087/goog-20251029.htm
+2026-02-04,GOOGL,after_close,earnings,Q4 2025 earnings,yes,https://www.sec.gov/Archives/edgar/data/1652044/000165204426000012/goog-20260204.htm
+2026-04-29,GOOGL,after_close,earnings,Q1 2026 earnings,yes,https://www.sec.gov/Archives/edgar/data/1652044/000165204426000043/goog-20260429.htm
+2026-07-22,GOOGL,after_close,earnings,Q2 2026 earnings,yes,https://www.sec.gov/Archives/edgar/data/1652044/000165204426000066/goog-20260722.htm
+2026-10-28,GOOGL,after_close,earnings,Q3 2026 earnings,yes,https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/goog-20261028.htm
+2024-11-20,GOOGL,after_close,regulatory,US Justice Department asks court to force Chrome sale,yes,https://techcrunch.com/2024/11/20/doj-google-must-sell-chrome-to-end-monopoly/
+2024-12-09,GOOGL,after_close,product,Willow quantum chip unveiled,yes,https://www.nbcnewyork.com/news/business/money-report/alphabet-shares-jump-5-after-google-touts-breakthrough-quantum-chip/6057750/
+2025-05-07,GOOGL,during,competition,Apple executive says AI will replace search engines,yes,https://www.nbcchicago.com/news/business/money-report/alphabet-shares-sink-after-apples-cue-says-ai-will-replace-search-engines/3740004/
+2025-09-02,GOOGL,after_close,regulatory,Judge rules Google can keep Chrome,yes,https://fortune.com/2025/09/02/google-antitrust-remedy-ruling-exclusive-search-distribution-deals-chrome/
+2026-06-01,GOOGL,after_close,company,$80 billion share sale to fund AI,yes,https://www.sec.gov/Archives/edgar/data/1652044/000119312526251733/d160205dfwp.htm
+2026-07-16,GOOGL,during,product,Report says Gemini 3.5 Pro is months late,yes,https://markets.financialcontent.com/stocks/article/stockstory-2026-7-16-why-alphabet-googl-stock-is-falling-today
