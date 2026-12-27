@@ -53,7 +53,7 @@ mrm run --no-llm          # full daily report with the template note (no API nee
 mrm backtest              # how each VaR model has held up
 mrm flags --last 20       # recent unusual days and why
 mrm events                # event study for every row in data/events.csv
-mrm compare NVDA AMD      # which stock is riskier, measure by measure
+mrm compare NVDA AMD      # which stock is riskier, measure by measure (also saved to reports/)
 mrm news                  # fetch and store the latest headlines
 mrm watch                 # intraday: price vs today's VaR + new headlines, every 5 min
 mrm approve NVDA_2026-12-15.md --by "Your Name"
@@ -119,7 +119,10 @@ checked against a company press release or a news report, linked in `source_url`
 
 ## Big tech compared (as of 2026-12-24)
 
-`mrm compare NVDA AMD MSFT AAPL GOOGL AMZN META`, riskiest first by Expected Shortfall:
+`mrm compare NVDA AMD MSFT AAPL GOOGL AMZN META`, riskiest first by Expected Shortfall
+([full saved report](reports/example/compare_AAPL-AMD-AMZN-GOOGL-META-MSFT-NVDA_2026-12-24.md)):
+
+![VaR and Expected Shortfall for seven stocks](reports/example/compare_AAPL-AMD-AMZN-GOOGL-META-MSFT-NVDA_2026-12-24.png)
 
 | stock | 99% ES | 99% VaR, historical | 99% VaR, EWMA | volatility | beta | from 1-year high |
 |---|---|---|---|---|---|---|
@@ -228,7 +231,7 @@ src/riskmonitor/   data, var, backtest, anomalies, events, news, facts, note, re
 tests/             42 offline tests on synthetic data (pytest)
 evals/             scenarios + scoring script for the AI note
 data/events.csv    hand-curated news events
-reports/example/   a real generated report
+reports/example/   real generated reports
 docs/GUIDE.md      step-by-step guide to the code and the concepts
 ```
 
