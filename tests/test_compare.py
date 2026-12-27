@@ -71,9 +71,15 @@ def test_bad_input_gives_a_clear_error(two_stocks):
         compare(["CALM", "WILD"], "MKT", prices=two_stocks)
 
 
-def test_command_prints_the_table(two_stocks, monkeypatch, capsys):
+def test_command_prints_and_saves_the_table(two_stocks, monkeypatch, capsys, tmp_path):
+    monkeypatch.chdir(tmp_path)  # reports/ is created here, not in the project
     monkeypatch.setattr("riskmonitor.compare.load_prices", lambda t, **kw: two_stocks[t[0]])
     main(["compare", "calm", "wild", "--benchmark", "mkt", "--by", "beta"])
     out = capsys.readouterr().out
     assert "Beta to benchmark" in out
     assert out.index("WILD") < out.index("CALM")
+
+    (report,) = (tmp_path / "reports").glob("compare_CALM-WILD_*.md")
+    text = report.read_text()
+    assert "| measure | WILD | CALM | riskiest |" in text
+    assert report.with_suffix(".png").exists() and report.with_suffix(".png").name in text

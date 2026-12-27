@@ -94,6 +94,7 @@ def cmd_events(a: argparse.Namespace) -> None:
 
 def cmd_compare(a: argparse.Namespace) -> None:
     from .compare import MEASURES, SORT_KEYS, compare, comparison_table
+    from .report import write_comparison
 
     try:
         facts = compare(a.tickers, a.benchmark, a.start, a.offline, a.by)
@@ -103,6 +104,8 @@ def cmd_compare(a: argparse.Namespace) -> None:
     print(f"Risk comparison for {day}, benchmark {a.benchmark.upper()}")
     print(f"Riskiest first, by: {MEASURES[SORT_KEYS[a.by]]}\n")
     print(comparison_table(facts).to_string())
+    path = write_comparison(facts, a.benchmark.upper(), MEASURES[SORT_KEYS[a.by]])
+    print(f"\nReport written: {path}")
 
 
 def cmd_news(a: argparse.Namespace) -> None:

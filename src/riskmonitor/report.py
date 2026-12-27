@@ -17,6 +17,7 @@ matplotlib.use("Agg")  # no screen needed (works in Docker and CI)
 import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
 
+from .compare import comparison_table  # noqa: E402
 from .facts import Facts, facts_table  # noqa: E402
 from .note import Note, render  # noqa: E402
 
@@ -118,6 +119,61 @@ generated_at: {datetime.now(UTC).isoformat(timespec="seconds")}
 """
     if note.errors:
         md += "\n## LLM check log\n\n" + "\n".join(f"- {e}" for e in note.errors) + "\n"
+    path.write_text(md, encoding="utf-8")
+    return path
+
+
+def plot_comparison(facts: dict[str, Facts], path: Path) -> None:
+    """VaR and Expected Shortfall side by side for each stock."""
+    x = range(len(facts))
+    fig, ax = plt.subplots(figsize=(10, 4))
+    for shift, name, color, label in (
+        (-0.2, "var_99_hist", "#2f5b8f", "99% VaR (historical)"),
+        (0.2, "es_99_hist", "#c0392b", "99% Expected Shortfall"),
+    ):
+        heights = [f[name].value * 100 for f in facts.values()]
+        bars = ax.bar([i + shift for i in x], heights, width=0.38, color=color, label=label)
+        ax.bar_label(bars, fmt="%.1f", fontsize=8)
+    ax.set_xticks(list(x), list(facts))
+    ax.set_ylabel("loss, %")
+    ax.set_title("How bad is a bad day? One-day loss estimates per stock")
+    ax.legend(fontsize=8)
+    fig.tight_layout()
+    fig.savefig(path, dpi=120)
+    plt.close(fig)
+
+
+def write_comparison(
+    facts: dict[str, Facts], benchmark: str, sorted_by: str, reports_dir: Path = REPORTS_DIR
+) -> Path:
+    """Save the `mrm compare` table and a chart. Same stocks + same day = same file name."""
+    day = next(iter(facts.values()))["asof_date"].render()
+    path = reports_dir / f"compare_{'-'.join(sorted(facts))}_{day}.md"
+    reports_dir.mkdir(parents=True, exist_ok=True)
+    chart = path.with_suffix(".png")
+    plot_comparison(facts, chart)
+    table = comparison_table(facts).rename_axis("measure")
+    md = f"""# Risk comparison, {day}
+
+{len(facts)} stocks against the benchmark {benchmark}, riskiest first by: {sorted_by}.
+Every number is computed by code from daily prices.
+
+{_md_table(table)}
+
+![VaR and Expected Shortfall per stock]({chart.name})
+
+## How to read it
+
+- **VaR**: a loss this size or worse is expected on about 1 trading day in 100.
+- **Expected Shortfall**: the average loss on the days worse than the VaR.
+- **Volatility**: how much the price swings, scaled to a year.
+- **Beta**: how much the stock tends to move when the benchmark moves 1%.
+- **Drawdown**: how far the price is below its highest close of the past year.
+- **VaR breaches and Basel zone** judge the historical VaR model, not the stock.
+- **riskiest** says "tie" when values are within 5% of the highest.
+
+This describes past risk. It is not a forecast or investment advice.
+"""
     path.write_text(md, encoding="utf-8")
     return path
 
