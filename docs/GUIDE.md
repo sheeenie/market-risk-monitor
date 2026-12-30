@@ -16,7 +16,7 @@ then use it as a reference. Each section points at the file where the idea lives
 > Claude step, which I have tested with a fake client but not the real API. Claude is not allowed to
 > write a single number: it writes placeholders, code validates the reply and fills in the numbers.
 > If the reply breaks a rule it gets one retry, then falls back to the template. Every note is a
-> draft until a person approves it, with an audit log. It has 42 offline tests, an eval set,
+> draft until a person approves it, with an audit log. It has 50 offline tests, an eval set,
 > CI on GitHub Actions and a Docker image."
 
 The SEB angle (Junior Engineer: AI, Innovation & Cross-Team Delivery): the role is about using AI
@@ -38,7 +38,7 @@ must be exact (numbers), and engineering practices (tests, evals, CI, human sign
 | **Anthropic Python SDK** | Calls Claude for the risk note | Official client; structured outputs make the reply valid JSON |
 | **matplotlib** | The VaR chart in each report | Works headless (no screen) in Docker and CI |
 | **argparse** | The `mrm` command-line tool | Built into Python, no extra dependency |
-| **pytest** | 42 unit tests | The Python standard |
+| **pytest** | 50 unit tests | The Python standard |
 | **ruff** | Linter + formatter | One fast tool instead of flake8 + black + isort |
 | **GitHub Actions** | CI: lint, tests on Python 3.11–3.13, eval baseline, Docker build | Free for public repos, runs on every push |
 | **Docker** | Reproducible runtime | "Works on my machine" becomes "works anywhere" |

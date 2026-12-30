@@ -227,8 +227,8 @@ learning project, not investment advice.
 ## Project layout
 
 ```
-src/riskmonitor/   data, var, backtest, anomalies, events, news, facts, note, report, watch, cli
-tests/             42 offline tests on synthetic data (pytest)
+src/riskmonitor/   data, var, backtest, anomalies, events, news, facts, note, report, watch, inputs, cli
+tests/             50 offline tests on synthetic data (pytest)
 evals/             scenarios + scoring script for the AI note
 data/events.csv    hand-curated news events
 reports/example/   real generated reports

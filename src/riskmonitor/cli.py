@@ -7,15 +7,21 @@ from pathlib import Path
 
 import pandas as pd
 
+from .inputs import start_date, ticker
+
 
 def _common(p: argparse.ArgumentParser) -> None:
-    p.add_argument("--ticker", default="NVDA")
+    p.add_argument("--ticker", type=ticker, default="NVDA")
     _history(p)
 
 
 def _history(p: argparse.ArgumentParser) -> None:
-    p.add_argument("--benchmark", default="QQQ", help="market index ETF to compare against")
-    p.add_argument("--start", default="2022-01-01", help="first date of price history")
+    p.add_argument(
+        "--benchmark", type=ticker, default="QQQ", help="market index ETF to compare against"
+    )
+    p.add_argument(
+        "--start", type=start_date, default="2022-01-01", help="first date of price history"
+    )
     p.add_argument("--offline", action="store_true", help="use cached prices, no download")
 
 
@@ -163,7 +169,7 @@ def main(argv: list[str] | None = None) -> None:
     p.set_defaults(func=cmd_events)
 
     p = sub.add_parser("compare", help="compare the risk of two or more stocks side by side")
-    p.add_argument("tickers", nargs="+", help="for example: NVDA AMD")
+    p.add_argument("tickers", type=ticker, nargs="+", help="for example: NVDA AMD")
     _history(p)
     p.add_argument(
         "--by",
@@ -174,7 +180,7 @@ def main(argv: list[str] | None = None) -> None:
     p.set_defaults(func=cmd_compare)
 
     p = sub.add_parser("news", help="fetch and store the latest headlines")
-    p.add_argument("--ticker", default="NVDA")
+    p.add_argument("--ticker", type=ticker, default="NVDA")
     p.set_defaults(func=cmd_news)
 
     p = sub.add_parser("watch", help="poll intraday price and headlines vs today's VaR")
