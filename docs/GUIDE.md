@@ -19,10 +19,8 @@ then use it as a reference. Each section points at the file where the idea lives
 > draft until a person approves it, with an audit log. It has 50 offline tests, an eval set,
 > CI on GitHub Actions and a Docker image."
 
-The SEB angle (Junior Engineer: AI, Innovation & Cross-Team Delivery): the role is about using AI
-to improve engineering productivity and quality, *responsibly*, with an interest in risk and
-finance. This project shows exactly that: AI used for what it is good at (wording), code for what
-must be exact (numbers), and engineering practices (tests, evals, CI, human sign-off) around it.
+The main idea is using AI *responsibly*: AI for what it is good at (wording), code for what must be
+exact (numbers), and engineering practices (tests, evals, CI, human sign-off) around it.
 
 ---
 
@@ -324,7 +322,7 @@ answers, no network in tests, and a fake LLM client.
 **"What would you do with more time?"** Expected Shortfall, a multi-stock portfolio with
 correlations, a scheduled daily run, a real data vendor, and a small dashboard.
 
-**"Why is this relevant to SEB?"** It is AI adoption done responsibly in a risk setting: the
+**"Why is this relevant to a bank?"** It is AI adoption done responsibly in a risk setting: the
 model helps with communication, code owns the numbers, and the process (tests, evals, audit
 trail, human sign-off) makes it something a bank could trust.
 
